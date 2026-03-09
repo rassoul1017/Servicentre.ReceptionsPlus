@@ -1,0 +1,48 @@
+﻿body {
+    background-color: #f8f9fa; /* Light grey background */
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+    transition: background-color 0.3s, border-color 0.3s;
+    padding: 10px;
+    border: 1px #004085;
+    border-radius: 6px;
+}
+
+.btn-primary:hover {
+    border-color: #0056b3;
+    background-color: #004085;
+}
+
+.btn-primary:disabled {
+    background-color: #808080;
+}
+
+.error {
+    padding: 1em 0;
+    color: red;
+}
+
+.success {
+    padding: 1em 0;
+    color: green;
+}
+
+.input {
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 10px;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.input:hover {
+    border-color: #0056b3;
+    background-color: transparent;
+}
+
+.full-width {
+    width: 100%;
+}

@@ -1,0 +1,17 @@
+﻿.mud-table-cell {
+    padding: 5px !important;
+}
+
+.mud-table-row {
+    padding-top: 0px !important;
+}
+
+.mud-input > input.mud-input-root-outlined.mud-input-root-margin-dense, 
+div.mud-input-slot.mud-input-root-outlined.mud-input-root-margin-dense {
+    padding: 6px !important;
+}
+
+.mud-input.mud-input-outlined.mud-input-adorned-end {
+    padding-right: 0px !important;
+    padding-inline-end: 0px !important;
+}

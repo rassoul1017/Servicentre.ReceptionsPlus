@@ -1,0 +1,11 @@
+﻿@using Servicentre.ReceptionsPlus.App.Models
+
+<div class="tracking-traces">
+    @foreach (var trace in trackingInfo.Traces) {
+        <span class="tracking-trace">@trace</span>
+    }
+</div>
+
+@code {
+    [CascadingParameter] TrackingInfo trackingInfo { get; set; }
+}

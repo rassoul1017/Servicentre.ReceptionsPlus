@@ -1,0 +1,81 @@
+﻿@using System.IO
+@using System.Xml.Linq
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Hosting
+@inject IWebHostEnvironment WebHostEnvironment
+
+@if (!string.IsNullOrEmpty(SvgContent))
+{
+    <div @attributes="AdditionalAttributes" style="width:@Width px; height:@Height px; display:inline-block;">
+        @((MarkupString)SvgContent.Replace("<svg", $"<svg fill=\"{FillColor}\" width=\"{Width}\" height=\"{Height}\""))
+    </div>
+}
+
+@code {
+    private string SvgContent;
+    private double OriginalWidth;
+    private double OriginalHeight;
+
+    [Parameter] public string SvgPath { get; set; }
+    [Parameter] public string FillColor { get; set; } = "currentColor"; // Default to currentColor
+    [Parameter] public int? Width { get; set; } // Nullable to allow calculation
+    [Parameter] public int? Height { get; set; } // Nullable to allow calculation
+    [Parameter] public IDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!string.IsNullOrEmpty(SvgPath))
+        {
+            SvgContent = await LoadSvgContentAsync(SvgPath);
+            if (Width == null || Height == null)
+            {
+                SetOriginalDimensions();
+                CalculateDimensions();
+            }
+        }
+    }
+
+    private async Task<string> LoadSvgContentAsync(string relativePath)
+    {
+        var absolutePath = Path.Combine(WebHostEnvironment.WebRootPath, relativePath);
+        return await File.ReadAllTextAsync(absolutePath);
+    }
+
+    private void SetOriginalDimensions()
+    {
+        var xdoc = XDocument.Parse(SvgContent);
+        var svgElement = xdoc.Root;
+        if (svgElement != null)
+        {
+            var widthAttr = svgElement.Attribute("width");
+            var heightAttr = svgElement.Attribute("height");
+            if (widthAttr != null && double.TryParse(widthAttr.Value, out var originalWidth) &&
+                heightAttr != null && double.TryParse(heightAttr.Value, out var originalHeight))
+            {
+                OriginalWidth = originalWidth;
+                OriginalHeight = originalHeight;
+            }
+            else
+            {
+                throw new InvalidOperationException("SVG must have both width and height attributes.");
+            }
+        }
+    }
+
+    private void CalculateDimensions()
+    {
+        if (Width != null)
+        {
+            Height = (int)(OriginalHeight * ((double)Width / OriginalWidth));
+        }
+        else if (Height != null)
+        {
+            Width = (int)(OriginalWidth * ((double)Height / OriginalHeight));
+        }
+        else
+        {
+            Width = (int)OriginalWidth;
+            Height = (int)OriginalHeight;
+        }
+    }
+}

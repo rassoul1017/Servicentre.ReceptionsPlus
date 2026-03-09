@@ -1,0 +1,118 @@
+﻿@page
+@using System.Reflection
+@model Servicentre.ReceptionsPlus.App.Pages.ReportRestockModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Restock Report</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" />
+</head>
+<body>
+<main>
+    <h1>Remise en inventaire</h1>
+    <table>
+        <tr>
+            <th class="Location">Localisation
+            <th class="PartNumber"># Produit
+            <th class="Description">Description
+            <th class="ReferenceNo">Ordre d'assemblage d'origine
+            <th class="QtyToMove">Qté
+        </tr>
+        @foreach(var product in Model.Products) {
+            <tr>
+                <td class="Location">@product.Location
+                <td class="PartNumber">@product.PartNumber
+                <td class="Description">@product.Description
+                <td class="ReferenceNo">@product.ReferenceNo
+                <td class="QtyToMove">@product.QtyToMove
+            </tr>
+        }
+    </table>
+</main>
+<style>
+@@media screen {
+    main {border: 1px solid gray;}
+}
+@@media print, screen {
+    @@page {
+        size: letter landscape;
+        margin: 0mm;
+    }
+
+    body {
+        margin: 0;
+    }
+
+    main {
+        margin: 0px;
+        padding: 0.25in;
+        width: 11in;
+        height: 8.5in;
+        clear: both;
+        page-break-after: always;
+        box-sizing: border-box;
+        display: flex;
+        flex-flow: column;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-bottom: 0;
+        margin-top: 0;
+    }
+
+    main h1 {
+        text-align: center;
+    }
+
+    table {
+        font-family: Arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+        page-break-inside: auto;
+    }
+
+    th, td {
+        border: 1px solid #000;
+        text-align: left;
+        padding: 8px;
+        word-wrap: break-word;
+    }
+
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    /* ================= */
+    /* Columns */
+    /* ================= */
+    .Location {
+        width: 80px;
+        text-align: center;
+    }
+
+    .PartNumber {
+    }
+
+    .Description {
+    }
+
+    .ReferenceNo {
+        width: 200px;
+    }
+
+    .QtyToMove {
+        width: 100px;
+        text-align: center;
+    }
+}
+</style>
+</body>
+</html>

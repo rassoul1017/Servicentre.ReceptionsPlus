@@ -1,0 +1,68 @@
+﻿@page
+@model Servicentre.ReceptionsPlus.App.Pages.LoginModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "_Layout";
+}
+<div class="container d-flex align-items-center justify-content-center" style="height: 100vh;">
+    <div class="mx-auto my-auto" style=" width: min(50%, 300px);">
+        <form id="form" method="post">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col full-width text-center">
+                        <h2 class="mb-3 mx-auto my-auto text-center">Réceptions Servicentre</h2>
+                        <h4 class="text-center">Connexion</h4>
+                    </div>
+                </div>
+                <div class="row mb-5">
+                    <div class="col">
+                        <div class="">
+                            <label for="Username" class="form-label">Utilisateur:</label>
+                        </div>
+                        <div class="">
+                            <input type="text" class="form-control input full-width" name="Username" id="Username"
+                                   placeholder="Nom d'utilisateur" required autofocus>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5">
+                    <div class="col">
+                        <div class="text-center">
+                            <label for="Password" class="form-label">Mot de passe:</label>
+                        </div>
+                        <div class="text-center">
+                            <input type="password" class="form-control input full-width" name="Password" id="Password"
+                                   placeholder="Mot de passe" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <div class="col">
+                        <button id="btnSubmit" class="btn-primary text-center full-width" type="submit">Se connecter</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        @if (Model.ErrorMessage != null) {
+            <div class="error">@Model.ErrorMessage</div>
+        }
+        @if (Model.SuccessMessage != null) {
+            <div class="success">@Model.SuccessMessage</div>
+            <script type="text/javascript">
+                setTimeout(() => { 
+                    // document.location.reload();
+                    window.location.replace("@Model.RedirectUrl");
+                }, 250);
+            </script>
+        }
+    </div>
+</div>
+<script>
+    const btn = document.getElementById("btnSubmit");
+    const form = document.getElementById("form");
+    form.addEventListener("submit", () => {
+        btn.setAttribute("disabled", true);
+        btn.innerText = "Connexion en cours..";
+        console.log("LEL");
+    });
+</script>

@@ -1,0 +1,10 @@
+﻿<MudGrid Spacing="0" Justify="Justify.Center">
+    <MudItem xs="12" Class="mx-auto d-flex justify-center">
+        <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" Disabled="@(!CanStart)" OnClick="@StartTimer" />
+        <MudIconButton Icon="@Icons.Material.Filled.Pause" Disabled="@(!CanPause)" OnClick="@PauseTimer" />
+        <MudIconButton Icon="@Icons.Material.Filled.Stop" Disabled="@(!CanStop)" OnClick="@StopTimer" />
+    </MudItem>
+    <MudItem xs="12" Class="mx-auto d-flex justify-center">
+        <MudText Typo="Typo.button">@Chronometer.ElapsedTime.ToString(@"hh\:mm\:ss")</MudText>
+    </MudItem>
+</MudGrid>

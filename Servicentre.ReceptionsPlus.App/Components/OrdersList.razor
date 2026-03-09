@@ -1,0 +1,151 @@
+﻿@page "/"
+@page "/ordersList"
+@attribute [Authorize(Policy = "UsersOnly")]
+
+
+<PageTitle>Réceptions de commandes</PageTitle>
+<div>
+<MudPaper Square="true" Class="grid-container" Style="height: 100%">
+    <MudDataGrid
+        T="PurchaseOrder"
+        Items="@_headers"
+        Square="true"
+        Bordered="false"
+        Outlined="true"
+        Height="@(SelectedHeader != null ? "40vh" : "100%")"
+        FixedHeader="true"
+        HeaderClass="header-class"
+        RowClass="font-size-class"
+        Class="@(SelectedHeader == null ? "grid-content" : "grid-content-half")"
+        Loading="_isLoading"
+        Virtualize="true"
+        Filterable="true"
+        Hover="true"
+        Hideable="false"
+        Striped="true"
+        QuickFilter="@QuickFilter"
+        Dense="true"
+        RowClick="args => ToggleSelectedHeader(args.Item)"
+        RowStyleFunc="@((item, _) => item == SelectedHeader ? "background-color: lightblue;" : null)">
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">Réceptions de commandes</MudText>
+            <MudSpacer/>
+            <MudTextField @bind-Value="_searchString" Placeholder="Search" Adornment="Adornment.Start" Immediate="true"
+                          AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Small" Class="mt-0">
+            </MudTextField>
+        </ToolBarContent>
+        <Columns>
+            <PropertyColumn Property="x => x.Number" Title="Commande">
+                <CellTemplate>
+                    <div style="display: flex; align-items: center;">
+                        <MudText Style="font-size: 0.8rem;">@context.Item.Number</MudText>
+                        @if (@context.Item.LineCount > 1) {
+                            <MudChip Color="Color.Primary" Variant="Variant.Outlined" Size="Size.Small" Style="margin-left: 8px;">
+                                @context.Item.LineCount Produits
+                            </MudChip>
+                        }
+                    </div>
+                </CellTemplate>
+            </PropertyColumn>
+            <PropertyColumn Property="x => x.SupplierName" Title="Fournisseur"/>
+            <PropertyColumn Property="x => x.ShipName" Title="Livrée à"/>
+            <PropertyColumn Property="x => x.Date" Title="Date">
+                <CellTemplate>
+                    <MudText Style="font-size: 0.8rem;">
+                        @context.Item.Date.ToString("D", new CultureInfo("fr-FR"))
+                    </MudText>
+                </CellTemplate>
+            </PropertyColumn>
+        </Columns>
+        <NoRecordsContent>
+            <MudText>Aucune entrée</MudText>
+        </NoRecordsContent>
+        <LoadingContent>
+            <MudText>Chargement...</MudText>
+        </LoadingContent>
+    </MudDataGrid>
+
+    @if (SelectedHeader != null) {
+        <MudPaper Square="true" Class="grid-content-half">
+            <MudTable
+                T="SelectableItem<PurchaseOrderLine>"
+                Dense="true"
+                FixedHeader="true"
+                Height="40vh"
+                HeaderClass="header-class"
+                Elevation="0"
+                Square="true"
+                Bordered="false"
+                Outlined="true"
+                Striped="true"
+                Hover="true"
+                RowClass="font-size-class"
+                Items="@_lines"
+                SelectOnRowClick="false"
+                Context="ItemContext"
+                >
+                    <ToolBarContent>
+                        <MudStack Row="true">
+                            <MudButtonGroup Size="Size.Small" Variant="Variant.Outlined">
+                                <MudButton @onclick="() => ReceptionSelectedLines()" StartIcon="@Icons.Material.Outlined.CheckBox">Saisir Sélectionné(s)</MudButton>
+                            </MudButtonGroup>
+                            <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="_isLoading"/>
+                        </MudStack>
+                    </ToolBarContent>
+                    <HeaderContent >
+                        <MudTh>
+                            <MudCheckBox T="bool" Value="_selectAllChecked" ValueChanged="x => ToggleAllLines(x)" />
+                        </MudTh>
+                        <MudTh>Loc.</MudTh>
+                        <MudTh>Produit</MudTh>
+                        <MudTh>Produit Fournisseur</MudTh>
+                        <MudTh>Description</MudTh>
+                        <MudTh>Date livraison</MudTh>
+                        <MudTh>Qté Achat</MudTh>
+                        <MudTh>Qté Reçue</MudTh>
+                        <MudTh>Numéro de référence</MudTh>
+                        <MudTh>Statut OA</MudTh>
+                        <MudTh>Qté</MudTh>
+                        <MudTh>Entrepôt</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Selection">
+                            <MudCheckBox @bind-Value="ItemContext.Selected" />
+                        </MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Localisation">@ItemContext.Item.Location</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Produit">@ItemContext.Item.PartNumber</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Produit Fournisseur">@ItemContext.Item.SupplierPartNumber</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Description">@ItemContext.Item.Description.Truncate(55)</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Date livraison">@ItemContext.Item.DateReception.ToIsoDateString()</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Achat">@ItemContext.Item.QtyPurchased</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Reçue">@ItemContext.Item.QtyRcvd</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Numéro de référence">@ItemContext.Item.ReferenceNo</MudTd>
+                        <MudTd @onclick="x => ToggleSelectedLine(ItemContext)" DataLabel="Statut OA">@ItemContext.Item.KnownOaStatus</MudTd>
+                        <MudTd DataLabel="Qté" Style="width:70px;min-width:70px;">
+                            <MudNumericField
+                                @bind-Value="@ItemContext.Item.QtyToMove" 
+                                FullWidth="false" 
+                                Variant="Variant.Outlined" 
+                                Margin="Margin.Dense" 
+                                Min="1"
+                                />
+                        </MudTd>
+                        <MudTd DataLabel="Entrepôt" Style="width:160px;">
+                            <MudSelect T="int" FullWidth="false" Variant="Variant.Outlined" Margin="Margin.Dense" Required="true" @bind-Value="@ItemContext.Item.WarehouseId">
+                                @foreach (var warehouse in _warehouses) {
+                                    <MudSelectItem Value="@warehouse.Id">@warehouse.Description</MudSelectItem>
+                                }
+                            </MudSelect>
+                        </MudTd>
+                    </RowTemplate>
+                    <NoRecordsContent>
+                        <MudText>Aucune entrée trouvée</MudText>
+                    </NoRecordsContent>
+                    <LoadingContent>
+                        <MudText>Chargement...</MudText>
+                    </LoadingContent>
+                </MudTable>
+        </MudPaper>
+    }
+</MudPaper>
+</div>

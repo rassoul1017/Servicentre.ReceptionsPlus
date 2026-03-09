@@ -1,0 +1,9 @@
+﻿.tracking-traces {
+    display: flex;
+    flex-flow: column;
+    padding: 10px;
+}
+
+.tracking-trace {
+    font-size:12px;
+}

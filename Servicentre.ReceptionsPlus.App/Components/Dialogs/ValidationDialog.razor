@@ -1,0 +1,44 @@
+﻿@using MudBlazor
+
+<MudDialog>
+    <TitleContent>
+        <MudIconButton Icon="@Icon" Color="@SeverityColor" />
+        <span>@Title</span>
+    </TitleContent>
+    <DialogContent>
+        @Content
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">@CancelButtonText</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Confirm">@ConfirmButtonText</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter] public string Title { get; set; }
+    [Parameter] public RenderFragment Content { get; set; }
+    [Parameter] public string ConfirmButtonText { get; set; } = "Ok";
+    [Parameter] public string CancelButtonText { get; set; } = "Annuler";
+    [Parameter] public Severity Severity { get; set; } = Severity.Info;
+
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; }
+
+    private string Icon => Severity switch
+    {
+        Severity.Error => Icons.Material.Filled.Error,
+        Severity.Warning => Icons.Material.Filled.Warning,
+        Severity.Info => Icons.Material.Filled.Info,
+        _ => Icons.Material.Filled.Info
+    };
+
+    private Color SeverityColor => Severity switch
+    {
+        Severity.Error => Color.Error,
+        Severity.Warning => Color.Warning,
+        Severity.Info => Color.Info,
+        _ => Color.Info
+    };
+
+    private void Confirm() => MudDialog.Close(DialogResult.Ok(true));
+    private void Cancel() => MudDialog.Cancel();
+}

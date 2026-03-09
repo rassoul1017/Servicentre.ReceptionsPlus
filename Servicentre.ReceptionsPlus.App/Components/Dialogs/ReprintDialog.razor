@@ -1,0 +1,32 @@
+﻿<MudDialog Class="p-2">
+    <DialogContent>
+        <MudGrid Spacing="0" Style="width: 240px;" >
+            <MudItem xs="12" Class="mt-0"><MudText Typo="Typo.h6">@ReferenceTypeText</MudText></MudItem>
+            <MudItem xs="12"><MudText Typo="Typo.h6" Class="mud-text-secondary">@ReferenceNo</MudText></MudItem>
+            <MudItem xs="6"><MudButton OnClick="CopyReferenceNumber" Variant="Variant.Filled" Color="Color.Primary">Saisir</MudButton></MudItem>
+            <MudItem xs="6"><MudButton OnClick="HandleClose" Variant="Variant.Filled" Color="Color.Primary">Quitter</MudButton></MudItem>
+            
+            <MudItem xs="12"><MudText Typo="Typo.h6" Class="mud-text-secondary">Imprimer une étiquette ?</MudText></MudItem>
+            <MudItem xs="6">
+                <MudButton Variant="Variant.Filled" OnClick="PrintLabel" Disabled="_isPrintingLabel">
+                    <span>Imprimer</span>
+                    @if (_isPrintingLabel) {
+                        <MudProgressCircular Size="Size.Small" Color="Color.Default" Indeterminate="_isPrintingLabel" />
+                    }
+                </MudButton>
+            </MudItem>
+            
+            <MudItem xs="12"><MudText Typo="Typo.h6" Class="mud-text-secondary">Imprimer étiquette bac ?</MudText></MudItem>
+            <MudItem xs="6">
+                <MudButton Variant="Variant.Filled" OnClick="PrintReportLabel" Disabled="_isPrintingReportBac">
+                    <span>Imprimer</span>
+                    @if (_isPrintingReportBac) {
+                        <MudProgressCircular Size="Size.Small" Color="Color.Default" Indeterminate="_isPrintingReportBac" />
+                    }
+                </MudButton>
+            </MudItem>
+        </MudGrid>
+    </DialogContent>
+</MudDialog>
+
+

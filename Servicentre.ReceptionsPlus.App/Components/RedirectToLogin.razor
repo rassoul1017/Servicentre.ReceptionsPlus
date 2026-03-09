@@ -1,0 +1,15 @@
+﻿@inject NavigationManager NavMgr
+
+@code {
+    [CascadingParameter]
+    private Task<AuthenticationState> authenticationState { get; set; }
+
+    protected override async Task OnInitializedAsync() {
+        await base.OnInitializedAsync();
+        var authState = await authenticationState;
+        var user = authState.User;
+        if (!user.Identity.IsAuthenticated) {
+            NavMgr.NavigateTo("login", true);
+        }
+    }
+}

@@ -1,0 +1,194 @@
+﻿@page
+@using System.Reflection
+@model Servicentre.ReceptionsPlus.App.Pages.ReportBacModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Report for Bac</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" />
+</head>
+<body>
+<main class="@(Model.Landscape ? "landscape": "")">
+    <!-- ================ Header ================ -->
+    <div class="header">
+        <span class="subtitle"># Réference :</span>
+        <span class="referenceNo">@Model.ReferenceNumber</span>
+            
+        <div class="col-2 clientAndCDP">
+            <div class="col">
+                <span class="subtitle">Client :</span>
+                <span class="subtitle-value client">@Model.ClientName</span>
+            </div>
+            <div class="col cdp">
+                <span class="subtitle">Chargé de projet :</span>
+                <span class="subtitle-value cdp">@Model.ManagerName</span>
+            </div>
+        </div>
+        <span class="subtitle">Desc :</span>
+        <span class="subtitle-value desc">@Model.Description</span>
+    </div>
+    <!-- ================ Table ================ -->
+    <div class="bottom">
+        <div class="bottom-header">
+            <h1>Emprunt Matériel</h1>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Qté
+                    <th># Produit
+                    <th>Description
+                    <th>Date<br>Emprunt
+                    <th>Date<br>Retour
+                    <th>Initiales
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+                <tr><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top: 10px">
+        <span>@DateTime.Now.ToString("yyyy-MM-dd HH:mm")</span>
+    </div>
+</main>
+<style>
+@@media print, screen {
+    @@page {
+        margin: 0;
+    }
+}
+
+body {
+    margin: 0;
+}
+
+main {
+    margin: 0px;
+    padding: 0.25in;
+    border: 1px solid gray;
+    box-sizing: border-box;
+
+    width: 8.5in;
+    height: 11in;
+    clear: both;
+    page-break-after: always;
+    display: flex;
+    flex-flow: column;
+}
+.landscape {
+    width: 11in;
+    height: 8.5in;
+}
+
+h1,h2,h3,h4,h5,h6 {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+
+.header {
+    border-style: solid;
+    border-width: 2px;
+    padding: 20px 15px;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+.subtitle {
+    font-size: 1.5em;
+}
+
+.subtitle-value {
+    font-size: 2em;
+}
+
+.cdp, .client {
+    text-transform: capitalize;
+}
+
+.desc::first-letter {
+    text-transform: uppercase;
+}
+
+.referenceNo {
+    font-size: 5.5em;
+    text-align: center;
+}
+
+.clientAndCDP { margin: 10px 0; }
+
+.col-2 {
+    width: 100%;
+    display: flex;
+    flex-flow: row;
+}
+
+.col {
+    width: 50%;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+/* ======================== */
+/* Bottom Table */
+/* ======================== */
+.bottom {
+    flex-grow: 1;
+    margin-top: 25px;
+    max-height: 450px;
+    border-style: solid;
+    border-width: 2px;
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-header {
+    text-align: center;
+    height: auto;
+    padding: 6px;
+}
+
+.bottom table {
+    /*    font-family: arial, sans-serif;*/
+    border-collapse: collapse;
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+}
+
+th, td {
+    border: 1px solid black;
+    text-align: left;
+    padding: 8px;
+}
+
+th {
+    text-align: center;
+}
+
+td:first-child {
+    width: 75px;
+}
+td:nth-last-child(2),
+td:nth-last-child(3) {
+    width: 100px;
+}
+td:last-child {
+    width: 50px;
+}
+
+</style>
+</body>
+</html>

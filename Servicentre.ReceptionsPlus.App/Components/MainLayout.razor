@@ -1,0 +1,39 @@
+﻿@inherits LayoutComponentBase
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudLayout Style="height: 100vh">
+    <MudAppBar Fixed="true" Dense="true" Elevation="0">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())"/>
+        <MudSpacer/>
+        <MudButton StartIcon="@Icons.Material.Filled.Logout" Color="Color.Inherit" Variant="Variant.Text" Style="text-transform:none" Href="/logout">@_username</MudButton>
+    </MudAppBar>
+    <MudDrawer @bind-Open="@_drawerOpen">
+        <MudPaper Height="64px" Class="py-3" Elevation="0">
+            <MudNavMenu>
+                <div class="d-flex flex-column align-center">
+                    <SvgIcon SvgPath="assets/logo.svg" FillColor="blue" Width="200"/>
+                    @AppVersion
+                </div>
+                <MudDivider Class="my-2"/>
+                <MudNavLink Href="/ordersList" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.ShoppingCart">Liste des commandes</MudNavLink>
+                <MudNavLink Href="/actionsHistorics" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.AllInbox">Historique des actions</MudNavLink>
+                <MudNavLink Href="/collectsList" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.NoteAlt">Liste des cueillettes</MudNavLink>
+                <MudNavLink Href="/inventoryRestocks" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FileDownload">Remise en inventaire</MudNavLink>
+                <MudDivider Class="my-2"/>
+                <AuthorizeView>
+                    <Authorized>
+                        <Chrono />
+                        <TrackingTraces />
+                    </Authorized>
+                </AuthorizeView>
+            </MudNavMenu>
+        </MudPaper>
+    </MudDrawer>
+    <MudMainContent Style="height: 100%">
+        @Body
+    </MudMainContent>
+</MudLayout>
+

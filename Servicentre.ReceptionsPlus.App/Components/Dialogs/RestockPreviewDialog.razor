@@ -1,0 +1,49 @@
+@using MudBlazor
+@using Servicentre.Database
+
+<MudDialog Style="height: max(50%, 515px);">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-3 mb-n1" Color="Color.Info"/>
+            Confirmation de remise en stock
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText Class="mb-4">Veuillez confirmer la remise en stock des articles suivants:</MudText>
+        <MudText Class="mb-4">Référence: @Header?.Number</MudText>
+        <MudTable 
+            Items="@Lines" 
+            Dense="true" 
+            Hover="true"
+            Height="300px"
+            Class="elevation-2"
+            FixedHeader="true">
+            <HeaderContent>
+                <MudTh>Produit</MudTh>
+                <MudTh>Qté à remettre</MudTh>
+                <MudTh>Entrepôt</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Produit">@context.PartNumber</MudTd>
+                <MudTd DataLabel="Qté à remettre">@context.QtyToMove</MudTd>
+                <MudTd DataLabel="Entrepôt">
+                    @Warehouses.FirstOrDefault(x => x.Id == context.WarehouseId)?.Description
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Confirm">Confirmer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter] public IEnumerable<RestockLine> Lines { get; set; }
+    [Parameter] public RestockHeader Header { get; set; }
+    [Parameter] public IEnumerable<Warehouse> Warehouses { get; set; }
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; }
+
+    private void Cancel() => MudDialog.Cancel();
+    private void Confirm() => MudDialog.Close(DialogResult.Ok(true));
+} 

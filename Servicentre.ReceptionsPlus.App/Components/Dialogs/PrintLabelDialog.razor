@@ -1,0 +1,39 @@
+﻿<MudDialog Style="height: min(50%, 500px);">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icon" Class="mr-3 mb-n1" Color="@SeverityColor"/>
+            Impression d'étiquettes
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudList T="ProductInfo" @bind-SelectedValues="SelectedProducts" SelectionMode="SelectionMode.MultiSelection">
+            <MudListSubheader>
+                Sélectionner les produits dont vous voulez les étiquettes
+            </MudListSubheader>
+            <MudButton Color="Color.Primary" Size="Size.Small" OnClick="SelectAll" Class="ml-2">Tout sélectionner</MudButton>
+            @foreach (var product in Products) {
+                <MudListItem Value="@product" Text="@product.PartNumber" />
+            }
+        </MudList>
+        <div style="padding:5px;">
+            <MudText>Copies:</MudText>
+            <MudNumericField @bind-Value="@Qty"
+                             FullWidth="false"
+                             Variant="Variant.Outlined"
+                             Margin="Margin.Dense"
+                             Min="1" 
+                             Max="10"
+                             Style="width: 100px"
+                             />
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">@CancelButtonText</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Confirm">
+            @if (!_isLoading) {
+                @ConfirmButtonText
+            }
+            <MudProgressCircular Size="Size.Small" Color="Color.Default" Indeterminate="_isLoading"/>
+        </MudButton>
+    </DialogActions>
+</MudDialog>

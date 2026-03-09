@@ -1,0 +1,55 @@
+@page "/actionsHistorics"
+@attribute [Authorize(Policy = "UsersOnly")]
+
+<PageTitle>Historique des actions</PageTitle>
+
+<MudPaper Class="grid-container" Style="height: 100%">
+    <MudTable
+        Hover="true"
+        SortLabel="Sort By"
+        Striped="true"
+        Bordered="true"
+        Dense="true"
+        Items="@_inventoryMovementsDetails"
+        Loading="@_isLoading"
+        LoadingProgressColor="Color.Info"
+        T="InventoryMovementDetail"
+        OnRowClick="RowClickEvent"
+        Filter="new Func<InventoryMovementDetail,bool>(FilterRefFunc)"
+            
+        >
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">Historique des actions</MudText>
+            <MudSpacer />
+            <MudTextField @bind-Value="_searchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
+        </ToolBarContent>
+        <HeaderContent>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.Movement.StartTime)">Date</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.ReferenceNo)">Reference</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.Action.Name)">Action</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.ProductNumber)">Produit</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.ProductDescription)">Description</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.Qty)">Quantité</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.Origin)">Origine</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.Destination)">Destination</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<InventoryMovementDetail, object>(x=>x.Movement.Session.Username)">Utilisateur</MudTableSortLabel></MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Date Réception">@context.Movement.StartTime.ToString("D", new CultureInfo("fr-FR"))</MudTd>
+            <MudTd DataLabel="Reference">@context.ReferenceNo</MudTd>
+            <MudTd DataLabel="Reference">@context.Action.Name</MudTd>
+            <MudTd DataLabel="Produit">@context.ProductNumber</MudTd>
+            <MudTd DataLabel="Description">@context.ProductDescription</MudTd>
+            <MudTd DataLabel="Quantité Recue">@context.Qty</MudTd>
+            <MudTd DataLabel="Origin">@context.Origin</MudTd>
+            <MudTd DataLabel="Destination">@context.Destination</MudTd>
+            <MudTd DataLabel="Réceptionnaire">@context.Movement.Session.Username</MudTd>
+        </RowTemplate>
+        <NoRecordsContent>
+            <MudText>Aucune Entrée Trouvé</MudText>
+        </NoRecordsContent>
+        <LoadingContent>
+            <MudText>Chargement...</MudText>
+        </LoadingContent>
+    </MudTable>
+</MudPaper>

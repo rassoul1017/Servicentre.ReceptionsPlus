@@ -1,0 +1,42 @@
+@using MudBlazor
+
+<MudDialog Style="height: max(50%, 515px);">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-3 mb-n1" Color="Color.Info"/>
+            Confirmation de cueillette
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText Class="mb-4">Veuillez confirmer la cueillette des articles suivants:</MudText>
+        <MudText Class="mb-4">Ordre d'assemblage: @Header?.Number</MudText>
+        <MudTable Items="@Lines" 
+                 Dense="true" 
+                 Hover="true" 
+                 FixedHeader="true" 
+                 Height="300px" 
+                 Class="elevation-2">
+            <HeaderContent>
+                <MudTh>Produit</MudTh>
+                <MudTh>Qté à cueillir</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Produit">@context.PartNumber</MudTd>
+                <MudTd DataLabel="Qté à cueillir">@context.QtyToMove</MudTd>
+            </RowTemplate>
+        </MudTable>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Confirm">Confirmer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter] public IEnumerable<CollectLine> Lines { get; set; }
+    [Parameter] public CollectHeader Header { get; set; }
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; }
+
+    private void Cancel() => MudDialog.Cancel();
+    private void Confirm() => MudDialog.Close(DialogResult.Ok(true));
+} 

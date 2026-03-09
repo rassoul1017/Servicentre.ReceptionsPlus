@@ -1,0 +1,83 @@
+﻿@page
+@using System.Reflection
+@model Servicentre.ReceptionsPlus.App.Pages.ReportLabelModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Label</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" />
+</head>
+<body>
+<main>
+    <div class="item">
+        <h1># Réference:</h1>
+        <h4>@Model.ReferenceNo</h4>
+    </div>
+    <div class="item">
+        <h1>Localisation:</h1>
+        <h4>@Model.Location</h4>
+    </div>
+    <div class="item">
+        <h1>Numéro de Produit:</h1>
+        <h4>@Model.ProductNo</h4> 
+    </div>
+    <div class="item">
+        <h1>Qté Réservée:</h1>
+        <h4>@Model.QtyWithUnits</h4>
+    </div>
+</main>
+<style>
+@@media print, screen {
+    @@page {
+        size: 4in 2in;
+        margin: 0mm 0mm 0mm 0mm;
+    }
+
+    body {
+        margin: 0;
+    }
+
+    main {
+        box-sizing: border-box;
+        font-family: Consolas, Courier New, Times New Roman;
+        overflow: hidden;
+        height: 2in;
+        width: 4in;
+        margin: 0;
+        padding: 3mm;
+        display: grid;
+        grid-template-columns: 4fr 2fr;
+        grid-template-rows: auto auto;
+        gap: 5px;
+        /* border: 1px solid red; */
+    }
+
+    h1 {
+        font-size: larger;
+        margin: 0;
+    }
+
+    h4 {
+        margin: 0;
+        font-size: larger;
+        --border: 1px solid red;
+    }
+
+    .item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .item h1 {
+        margin-bottom: 5px;
+    }
+
+    .right {
+        align-items: flex-end;
+    }
+}
+</style>
+</body>
+</html>
